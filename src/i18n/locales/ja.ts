@@ -448,6 +448,15 @@ const ja: typeof en = {
   "titlebar.mirrored": "ミラー中", // Mirrored
   "titlebar.mirroredHint":
     "ミラーが有効です。タブ・分割・アクティブなセッションはホストに追従します。切り替えはホスト側にあります。", // Mirroring is on: tabs, splits, and the active session follow the host. The switch is on the host.
+  "titlebar.usageLabel": "Claude の使用量", // Claude usage
+  "titlebar.usageFiveHour": "5 時間枠", // 5-hour window
+  "titlebar.usageWeekly": "週間", // Weekly
+  "titlebar.usageWeeklyModel": (model: string) => `週間 · ${model}`, // Weekly · {model}
+  "titlebar.usageLeft": (used: number, left: number) => `${used}% 使用、残り ${left}%`, // {used}% used, {left}% left
+  "titlebar.usageLimitReached": "上限に到達", // Limit reached
+  "titlebar.usageResets": (time: string) => `${time} にリセット`, // resets {time}
+  "titlebar.usageStale": (time: string) => `更新に失敗しました。${time} 時点の値を表示中`, // Refresh failed; showing the reading from {time}
+  "titlebar.usageClickRefresh": "クリックして更新", // Click to refresh
   "titlebar.mirroredBy": (n: number) => `${n} 台がミラー中`, // Mirrored by {n}
   "titlebar.mirroredByHint": (n: number) =>
     `リモート ${n} 台が接続中です。タブ・分割・アクティブなセッションは共有され、どちら側からでも変更できます。`, // {n} remote clients are connected. Tabs, splits, and the active session are shared, and either side can rearrange them.
@@ -552,6 +561,7 @@ const ja: typeof en = {
   "settings.scopeTabsToProjectHint": "サイドバーでプロジェクトを選択すると、そのプロジェクトのタブとグローバルターミナルのみが表示されます。非表示のタブは実行を続けます。", // Selecting a project in the sidebar shows only its tabs plus global terminals. Hidden tabs keep running.
   "settings.usageAuto": "Usage auto-refresh", // Usage auto-refresh
   "settings.usageRefresh": "Usage refresh", // Usage refresh
+  "settings.usageInTitleBar": "タイトルバーに使用量を表示", // Usage in title bar
   "settings.autoContinue": "上限リセット後に自動再開", // Continue after limit resets
   "settings.autoContinueHint": "Claude または Codex が 5 時間または週間の利用上限で停止した場合、上限のリセット後にタスクを自動的に再開します。", // When a 5-hour or weekly usage limit stops Claude or Codex, the task continues automatically after the limit resets.
   "settings.cleanImages": "貼り付け画像の自動クリーンアップ",

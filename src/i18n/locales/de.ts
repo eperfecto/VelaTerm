@@ -448,6 +448,15 @@ const de: typeof en = {
   "titlebar.mirrored": "Gespiegelt", // Mirrored
   "titlebar.mirroredHint":
     "Spiegelung ist aktiv: Tabs, Splits und die aktive Sitzung folgen dem Host. Der Schalter liegt auf dem Host.", // Mirroring is on: tabs, splits, and the active session follow the host. The switch is on the host.
+  "titlebar.usageLabel": "Claude-Nutzung", // Claude usage
+  "titlebar.usageFiveHour": "5-Stunden-Fenster", // 5-hour window
+  "titlebar.usageWeekly": "Wöchentlich", // Weekly
+  "titlebar.usageWeeklyModel": (model: string) => `Wöchentlich · ${model}`, // Weekly · {model}
+  "titlebar.usageLeft": (used: number, left: number) => `${used} % genutzt, ${left} % übrig`, // {used}% used, {left}% left
+  "titlebar.usageLimitReached": "Limit erreicht", // Limit reached
+  "titlebar.usageResets": (time: string) => `Zurücksetzung ${time}`, // resets {time}
+  "titlebar.usageStale": (time: string) => `Aktualisierung fehlgeschlagen; Stand von ${time}`, // Refresh failed; showing the reading from {time}
+  "titlebar.usageClickRefresh": "Zum Aktualisieren klicken", // Click to refresh
   "titlebar.mirroredBy": (n: number) => `Gespiegelt von ${n}`, // Mirrored by {n}
   "titlebar.mirroredByHint": (n: number) =>
     `${n} Remote-Client${n === 1 ? " ist" : "s sind"} verbunden. Tabs, Splits und die aktive Sitzung sind gemeinsam, und beide Seiten können sie umstellen.`, // {n} remote clients are connected. Tabs, splits, and the active session are shared, and either side can rearrange them.
@@ -552,6 +561,7 @@ const de: typeof en = {
   "settings.scopeTabsToProjectHint": "Wenn du in der Seitenleiste ein Projekt auswählst, werden nur dessen Tabs und globale Terminals angezeigt. Ausgeblendete Tabs laufen weiter.", // Selecting a project in the sidebar shows only its tabs plus global terminals. Hidden tabs keep running.
   "settings.usageAuto": "Usage auto-refresh", // Usage auto-refresh
   "settings.usageRefresh": "Usage refresh", // Usage refresh
+  "settings.usageInTitleBar": "Nutzung in der Titelleiste", // Usage in title bar
   "settings.autoContinue": "Nach Zurücksetzung fortsetzen", // Continue after limit resets
   "settings.autoContinueHint": "Wenn ein 5-Stunden- oder Wochen-Nutzungslimit Claude oder Codex unterbricht, wird die Aufgabe nach der Zurücksetzung des Limits automatisch fortgesetzt.", // When a 5-hour or weekly usage limit stops Claude or Codex, the task continues automatically after the limit resets.
   "settings.cleanImages": "Eingefügte Bilder automatisch bereinigen",

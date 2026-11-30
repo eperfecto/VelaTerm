@@ -1218,6 +1218,8 @@ interface TermStore {
   usageAutoRefresh: boolean;
   /** How often the backend refreshes that snapshot, in seconds. */
   usageRefreshSec: number;
+  /** Whether the title bar shows the Claude account's five-hour and weekly usage. */
+  showUsageInTitleBar: boolean;
   /** Whether conversations stopped by a usage limit continue on their own once it resets. */
   autoContinueAtUsageLimit: boolean;
   /** The backend's one account-usage copy, filled by `usage://changed` and read by the Info panel.
@@ -1702,6 +1704,8 @@ interface TermStore {
   setUsageAutoRefresh: (v: boolean) => void;
   /** Sets how often the backend refreshes the usage snapshot, in seconds. */
   setUsageRefreshSec: (v: number) => void;
+  /** Shows or hides the Claude usage indicator in the title bar. */
+  setShowUsageInTitleBar: (v: boolean) => void;
   /** Turns automatic continuation after a usage limit resets on or off. */
   setAutoContinueAtUsageLimit: (v: boolean) => void;
   /** Stores a usage snapshot received from the backend. */
@@ -1902,6 +1906,7 @@ function persistAndApplyVisual(getState: () => TermStore) {
     saveWorkspaceOnQuit: s.saveWorkspaceOnQuit,
     usageAutoRefresh: s.usageAutoRefresh,
     usageRefreshSec: s.usageRefreshSec,
+    showUsageInTitleBar: s.showUsageInTitleBar,
     autoContinueAtUsageLimit: s.autoContinueAtUsageLimit,
     imagePasteMode: s.imagePasteMode,
     chatModel: s.chatModel,
@@ -5204,6 +5209,10 @@ export const useTermStore = create<TermStore>((set, get) => ({
   // would silently ignore. Switching polling off is the `usageAutoRefresh` toggle, not a zero here.
   setUsageRefreshSec: (v) => {
     set({ usageRefreshSec: Math.max(30, Math.round(v)) });
+    persistAndApplyVisual(get);
+  },
+  setShowUsageInTitleBar: (v) => {
+    set({ showUsageInTitleBar: v });
     persistAndApplyVisual(get);
   },
   setAutoContinueAtUsageLimit: (v) => {

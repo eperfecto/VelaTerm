@@ -19,6 +19,7 @@ import { runAfterInitialSettings } from "../../store/settingsWatch";
 import { navigateTranslation, translationUrl, useTranslationRoute } from "../../translation/navigation";
 import { resolveTheme } from "../../theme";
 import { AppMenuBar } from "./AppMenuBar";
+import { TitleBarUsage } from "./TitleBarUsage";
 import { memoryRouteHidesRightPanel, useMemoryLocation } from "../Memory/navigation";
 
 // The dialogs opened from the title bar load on first use, keeping them out of what the window must load
@@ -425,6 +426,8 @@ export function TitleBar() {
       <AppMenuBar />
 
       <span className="tb-spacer" />
+
+      <TitleBarUsage />
 
       <div className="tb-seg">
         <button

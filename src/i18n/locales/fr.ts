@@ -449,6 +449,15 @@ const fr: typeof en = {
   "titlebar.mirrored": "Miroir", // Mirrored
   "titlebar.mirroredHint":
     "La duplication est activée : onglets, volets et session active suivent l'hôte. Le commutateur se trouve sur l'hôte.", // Mirroring is on: tabs, splits, and the active session follow the host. The switch is on the host.
+  "titlebar.usageLabel": "Utilisation de Claude", // Claude usage
+  "titlebar.usageFiveHour": "Fenêtre de 5 heures", // 5-hour window
+  "titlebar.usageWeekly": "Hebdomadaire", // Weekly
+  "titlebar.usageWeeklyModel": (model: string) => `Hebdomadaire · ${model}`, // Weekly · {model}
+  "titlebar.usageLeft": (used: number, left: number) => `${used} % utilisé, ${left} % restant`, // {used}% used, {left}% left
+  "titlebar.usageLimitReached": "Limite atteinte", // Limit reached
+  "titlebar.usageResets": (time: string) => `réinitialisation ${time}`, // resets {time}
+  "titlebar.usageStale": (time: string) => `Échec de l’actualisation ; relevé de ${time}`, // Refresh failed; showing the reading from {time}
+  "titlebar.usageClickRefresh": "Cliquer pour actualiser", // Click to refresh
   "titlebar.mirroredBy": (n: number) => `Miroir par ${n}`, // Mirrored by {n}
   "titlebar.mirroredByHint": (n: number) =>
     `${n} client${n === 1 ? "" : "s"} distant${n === 1 ? " est connecté" : "s sont connectés"}. Les onglets, les divisions et la session active sont partagés, et chaque côté peut les réorganiser.`, // {n} remote clients are connected. Tabs, splits, and the active session are shared, and either side can rearrange them.
@@ -553,6 +562,7 @@ const fr: typeof en = {
   "settings.scopeTabsToProjectHint": "Sélectionner un projet dans la barre latérale n'affiche que ses onglets et les terminaux globaux. Les onglets masqués continuent de s'exécuter.", // Selecting a project in the sidebar shows only its tabs plus global terminals. Hidden tabs keep running.
   "settings.usageAuto": "Usage auto-refresh", // Usage auto-refresh
   "settings.usageRefresh": "Usage refresh", // Usage refresh
+  "settings.usageInTitleBar": "Utilisation dans la barre de titre", // Usage in title bar
   "settings.autoContinue": "Reprendre après réinitialisation", // Continue after limit resets
   "settings.autoContinueHint": "Lorsqu’une limite d’utilisation de 5 heures ou hebdomadaire interrompt Claude ou Codex, la tâche reprend automatiquement après la réinitialisation de la limite.", // When a 5-hour or weekly usage limit stops Claude or Codex, the task continues automatically after the limit resets.
   "settings.cleanImages": "Nettoyer automatiquement les images collées",

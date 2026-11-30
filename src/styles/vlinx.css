@@ -174,6 +174,15 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
    A linked account lights the account icon the same way. */
 .tb-btn.remote-on, .tb-btn.account-on { color: var(--accent); }
 .tb-btn.remote-on:hover, .tb-btn.account-on:hover { color: var(--accent); background: var(--bg-hover); }
+/* Claude usage indicator. Severity colors match the Info tab's usage rows; a failed refresh dims it. */
+.tb-usage { gap: 5px; padding: 0 6px; font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tb-usage.stale { opacity: 0.55; }
+.tb-usage[aria-busy="true"] { cursor: progress; }
+.tb-usage-win { display: inline-flex; gap: 3px; }
+.tb-usage-label, .tb-usage-sep { color: var(--text-faint); }
+.tb-usage-ok { color: var(--text-mid); }
+.tb-usage-warn { color: var(--orange, #d8954a); }
+.tb-usage-crit { color: var(--red); font-weight: 600; }
 .tb-btn.remote-on svg, .tb-btn.account-on svg { filter: drop-shadow(0 0 4px color-mix(in oklch, var(--accent) 60%, transparent)); }
 .tb-seg { display: flex; border: 1px solid var(--border); border-radius: var(--r-sm); overflow: hidden; }
 .tb-seg button { padding: 0 9px; height: 24px; color: var(--text-dim); }

@@ -344,6 +344,8 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
   const setUsageAutoRefresh = useTermStore((s) => s.setUsageAutoRefresh);
   const usageRefreshSec = useTermStore((s) => s.usageRefreshSec);
   const setUsageRefreshSec = useTermStore((s) => s.setUsageRefreshSec);
+  const showUsageInTitleBar = useTermStore((s) => s.showUsageInTitleBar);
+  const setShowUsageInTitleBar = useTermStore((s) => s.setShowUsageInTitleBar);
   const autoContinueAtUsageLimit = useTermStore((s) => s.autoContinueAtUsageLimit);
   const setAutoContinueAtUsageLimit = useTermStore((s) => s.setAutoContinueAtUsageLimit);
   const soundEnabled = useTermStore((s) => s.soundEnabled);
@@ -807,11 +809,22 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
                           ["60", "1m"],
                           ["120", "2m"],
                           ["300", "5m"],
+                          ["900", "15m"],
                         ]}
                         onChange={(v) => setUsageRefreshSec(Number(v))}
                       />
                     </Field>
                   )}
+                  <Field label={t("settings.usageInTitleBar")}>
+                    <Seg<"on" | "off">
+                      value={showUsageInTitleBar ? "on" : "off"}
+                      options={[
+                        ["on", t("common.on")],
+                        ["off", t("common.off")],
+                      ]}
+                      onChange={(v) => setShowUsageInTitleBar(v === "on")}
+                    />
+                  </Field>
                   <Field label={t("settings.autoContinue")}>
                     <Seg<"on" | "off">
                       value={autoContinueAtUsageLimit ? "on" : "off"}

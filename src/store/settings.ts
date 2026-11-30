@@ -176,6 +176,8 @@ export interface PersistedSettings {
   /** How often the backend refreshes that snapshot, in seconds. One poller serves every session and
    * client, so this is the real query rate against Claude, Codex, and Grok. */
   usageRefreshSec: number;
+  /** Whether the title bar shows the Claude account's five-hour and weekly usage. */
+  showUsageInTitleBar: boolean;
   /** Whether a Claude or Codex conversation stopped by a five-hour or weekly usage limit continues on its own
    * once the limit resets. The backend scheduler reads this key from the shared settings block. */
   autoContinueAtUsageLimit: boolean;
@@ -294,6 +296,7 @@ const SETTINGS_DEFAULTS: PersistedSettings = {
   saveWorkspaceOnQuit: true,
   usageAutoRefresh: true,
   usageRefreshSec: 300,
+  showUsageInTitleBar: true,
   autoContinueAtUsageLimit: true,
   imagePasteMode: "upload",
   chatModel: "",
