@@ -447,6 +447,15 @@ const zhCN: typeof en = {
   "titlebar.mirrored": "镜像中", // Mirrored
   "titlebar.mirroredHint":
     "镜像已开启：标签页、分屏和当前会话跟随主机。开关在主机那边。", // Mirroring is on: tabs, splits, and the active session follow the host. The switch is on the host.
+  "titlebar.usageLabel": "Claude 额度",
+  "titlebar.usageFiveHour": "5 小时窗口",
+  "titlebar.usageWeekly": "每周",
+  "titlebar.usageWeeklyModel": (model: string) => `每周 · ${model}`,
+  "titlebar.usageLeft": (used: number, left: number) => `已用 ${used}%，剩余 ${left}%`,
+  "titlebar.usageLimitReached": "已达上限",
+  "titlebar.usageResets": (time: string) => `${time} 重置`,
+  "titlebar.usageStale": (time: string) => `刷新失败；显示 ${time} 的数据`,
+  "titlebar.usageClickRefresh": "点击刷新",
   "titlebar.mirroredBy": (n: number) => `被 ${n} 端镜像`, // Mirrored by {n}
   "titlebar.mirroredByHint": (n: number) =>
     `有 ${n} 个远程端连着。标签页、分屏和当前会话是共用的，两边都能改。`, // {n} remote clients are connected. Tabs, splits, and the active session are shared, and either side can rearrange them.
@@ -548,6 +557,7 @@ const zhCN: typeof en = {
   "settings.scopeTabsToProjectHint": "在侧边栏中选择项目后，只显示该项目的标签页和全局终端。隐藏的标签页会继续运行。",
   "settings.usageAuto": "额度自动刷新",
   "settings.usageRefresh": "额度刷新",
+  "settings.usageInTitleBar": "标题栏显示额度",
   "settings.autoContinue": "额度重置后自动继续",
   "settings.autoContinueHint": "Claude 或 Codex 因 5 小时或每周用量上限中断时，额度重置后自动继续执行任务。",
   "settings.cleanImages": "自动清理粘贴图片",

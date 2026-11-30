@@ -448,6 +448,15 @@ const ko: typeof en = {
   "titlebar.mirrored": "미러링 중", // Mirrored
   "titlebar.mirroredHint":
     "미러링이 켜져 있습니다. 탭, 분할, 활성 세션이 호스트를 따릅니다. 스위치는 호스트에 있습니다.", // Mirroring is on: tabs, splits, and the active session follow the host. The switch is on the host.
+  "titlebar.usageLabel": "Claude 사용량", // Claude usage
+  "titlebar.usageFiveHour": "5시간 창", // 5-hour window
+  "titlebar.usageWeekly": "주간", // Weekly
+  "titlebar.usageWeeklyModel": (model: string) => `주간 · ${model}`, // Weekly · {model}
+  "titlebar.usageLeft": (used: number, left: number) => `${used}% 사용, ${left}% 남음`, // {used}% used, {left}% left
+  "titlebar.usageLimitReached": "한도 도달", // Limit reached
+  "titlebar.usageResets": (time: string) => `${time}에 초기화`, // resets {time}
+  "titlebar.usageStale": (time: string) => `새로 고침 실패, ${time} 기준 값 표시 중`, // Refresh failed; showing the reading from {time}
+  "titlebar.usageClickRefresh": "클릭하여 새로 고침", // Click to refresh
   "titlebar.mirroredBy": (n: number) => `${n}대가 미러링 중`, // Mirrored by {n}
   "titlebar.mirroredByHint": (n: number) =>
     `원격 클라이언트 ${n}대가 연결되어 있습니다. 탭, 분할, 활성 세션이 공유되며 양쪽 모두 바꿀 수 있습니다.`, // {n} remote clients are connected. Tabs, splits, and the active session are shared, and either side can rearrange them.
@@ -552,6 +561,7 @@ const ko: typeof en = {
   "settings.scopeTabsToProjectHint": "사이드바에서 프로젝트를 선택하면 해당 프로젝트의 탭과 전역 터미널만 표시됩니다. 숨겨진 탭은 계속 실행됩니다.", // Selecting a project in the sidebar shows only its tabs plus global terminals. Hidden tabs keep running.
   "settings.usageAuto": "Usage auto-refresh", // Usage auto-refresh
   "settings.usageRefresh": "Usage refresh", // Usage refresh
+  "settings.usageInTitleBar": "제목 표시줄에 사용량 표시", // Usage in title bar
   "settings.autoContinue": "한도 초기화 후 자동으로 계속", // Continue after limit resets
   "settings.autoContinueHint": "Claude 또는 Codex가 5시간 또는 주간 사용 한도로 중단되면 한도가 초기화된 후 작업을 자동으로 계속합니다.", // When a 5-hour or weekly usage limit stops Claude or Codex, the task continues automatically after the limit resets.
   "settings.cleanImages": "붙여넣은 이미지 자동 정리",

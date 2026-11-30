@@ -448,6 +448,15 @@ const vi: typeof en = {
   "titlebar.mirrored": "Đang phản chiếu", // Mirrored
   "titlebar.mirroredHint":
     "Phản chiếu đang bật: thẻ, khung chia và phiên đang mở đi theo máy chủ. Công tắc nằm ở máy chủ.", // Mirroring is on: tabs, splits, and the active session follow the host. The switch is on the host.
+  "titlebar.usageLabel": "Mức sử dụng Claude",
+  "titlebar.usageFiveHour": "Khung 5 giờ",
+  "titlebar.usageWeekly": "Hằng tuần",
+  "titlebar.usageWeeklyModel": (model: string) => `Hằng tuần · ${model}`,
+  "titlebar.usageLeft": (used: number, left: number) => `đã dùng ${used}%, còn ${left}%`,
+  "titlebar.usageLimitReached": "Đã đạt giới hạn",
+  "titlebar.usageResets": (time: string) => `đặt lại lúc ${time}`,
+  "titlebar.usageStale": (time: string) => `Làm mới thất bại; đang hiển thị số liệu lúc ${time}`,
+  "titlebar.usageClickRefresh": "Nhấp để làm mới",
   "titlebar.mirroredBy": (n: number) => `${n} máy đang phản chiếu`, // Mirrored by {n}
   "titlebar.mirroredByHint": (n: number) =>
     `Có ${n} máy khách từ xa đang kết nối. Thẻ, khung chia và phiên đang mở được dùng chung, bên nào cũng sắp xếp lại được.`, // {n} remote clients are connected. Tabs, splits, and the active session are shared, and either side can rearrange them.
@@ -552,6 +561,7 @@ const vi: typeof en = {
   "settings.scopeTabsToProjectHint": "Khi chọn một dự án trong thanh bên, chỉ các thẻ của dự án đó và terminal toàn cục được hiển thị. Các thẻ bị ẩn vẫn tiếp tục chạy.",
   "settings.usageAuto": "Tự động làm mới mức sử dụng",
   "settings.usageRefresh": "Làm mới mức sử dụng",
+  "settings.usageInTitleBar": "Hiển thị mức sử dụng trên thanh tiêu đề",
   "settings.autoContinue": "Tiếp tục sau khi đặt lại giới hạn",
   "settings.autoContinueHint": "Khi Claude hoặc Codex dừng do giới hạn sử dụng 5 giờ hoặc hằng tuần, tác vụ sẽ tự động tiếp tục sau khi giới hạn được đặt lại.",
   "settings.cleanImages": "Tự dọn ảnh đã dán",

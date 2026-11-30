@@ -458,6 +458,15 @@ const ru: typeof en = {
   "titlebar.mirrored": "Зеркало", // Mirrored
   "titlebar.mirroredHint":
     "Зеркалирование включено: вкладки, разделения и активная сессия следуют за хостом. Переключатель находится на хосте.", // Mirroring is on: tabs, splits, and the active session follow the host. The switch is on the host.
+  "titlebar.usageLabel": "Использование Claude", // Claude usage
+  "titlebar.usageFiveHour": "5-часовое окно", // 5-hour window
+  "titlebar.usageWeekly": "Неделя", // Weekly
+  "titlebar.usageWeeklyModel": (model: string) => `Неделя · ${model}`, // Weekly · {model}
+  "titlebar.usageLeft": (used: number, left: number) => `использовано ${used}%, осталось ${left}%`, // {used}% used, {left}% left
+  "titlebar.usageLimitReached": "Лимит исчерпан", // Limit reached
+  "titlebar.usageResets": (time: string) => `сброс ${time}`, // resets {time}
+  "titlebar.usageStale": (time: string) => `Не удалось обновить; данные на ${time}`, // Refresh failed; showing the reading from {time}
+  "titlebar.usageClickRefresh": "Нажмите, чтобы обновить", // Click to refresh
   "titlebar.mirroredBy": (n: number) => `Зеркалят: ${n}`, // Mirrored by {n}
   "titlebar.mirroredByHint": (n: number) =>
     `Подключено удалённых клиентов: ${n}. Вкладки, разделения и активная сессия общие, менять их может любая сторона.`, // {n} remote clients are connected. Tabs, splits, and the active session are shared, and either side can rearrange them.
@@ -562,6 +571,7 @@ const ru: typeof en = {
   "settings.scopeTabsToProjectHint": "При выборе проекта на боковой панели отображаются только его вкладки и глобальные терминалы. Скрытые вкладки продолжают работать.", // Selecting a project in the sidebar shows only its tabs plus global terminals. Hidden tabs keep running.
   "settings.usageAuto": "Usage auto-refresh", // Usage auto-refresh
   "settings.usageRefresh": "Usage refresh", // Usage refresh
+  "settings.usageInTitleBar": "Использование в заголовке", // Usage in title bar
   "settings.autoContinue": "Продолжать после сброса лимита", // Continue after limit resets
   "settings.autoContinueHint": "Если Claude или Codex останавливается из-за 5-часового или недельного лимита использования, задача автоматически продолжится после сброса лимита.", // When a 5-hour or weekly usage limit stops Claude or Codex, the task continues automatically after the limit resets.
   "settings.cleanImages": "Автоочистка вставленных изображений",

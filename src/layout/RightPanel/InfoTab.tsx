@@ -1,7 +1,7 @@
 //! Right-side Info tab: basic session details and uptime, Claude/Codex/Grok/ZCode quotas,
 //! current-turn statistics, and a Resources section at the bottom holding this session's process-tree
 //! CPU/memory alongside whole-machine CPU, memory, and saturation. Extracted from RightPanel;
-//! usage helpers are private to this tab, while the shared KV row lives in parts.
+//! quota formatting is shared with the title bar through usageFormat, while the KV row lives in parts.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Icons from "../../components/Icons";
@@ -21,6 +21,7 @@ import { kindIconEl } from "../sessionViewers/sessionMeta";
 import { KV, Section } from "./parts";
 import { TurnSection } from "./TurnSection";
 import { KiroHistoryLink } from "../KiroHistory/navigation";
+import { extraModelWindows, fmtAbsTime, modelShortName, toResetDate, usageColor } from "../usageFormat";
 
 /** Format uptime as 12s, 4m 12s, 1h 3m, or 2d 5h. */
 function fmtUptime(ms: number): string {
@@ -243,26 +244,6 @@ function ResourcesSection({ pid }: { pid: number | undefined }) {
   );
 }
 
-/** Normalize Claude ISO strings and Codex Unix seconds to Date, returning null for invalid values. */
-function toResetDate(at: string | number | null | undefined): Date | null {
-  if (at == null || at === "") return null;
-  const d = typeof at === "number" ? new Date(at * 1000) : new Date(at);
-  return Number.isNaN(d.getTime()) ? null : d;
-}
-
-/** Format quota reset time as local 24-hour HH:mm, adding M/D when it falls on another day. */
-function fmtAbsTime(d: Date): string {
-  const hm = d.toLocaleTimeString(dateLocale(), {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  });
-  const now = new Date();
-  if (d.toDateString() === now.toDateString()) return hm;
-  const md = d.toLocaleDateString(dateLocale(), { month: "numeric", day: "numeric" });
-  return `${md} ${hm}`;
-}
-
 /** Countdown to automatic refresh as mm:ss or h:mm:ss, clamped to 0:00 and driven by `now`. */
 function fmtRefreshLeft(ms: number): string {
   let s = Math.max(0, Math.ceil(ms / 1000));
@@ -291,13 +272,6 @@ function codexWindowLabel(min: number): string {
   if (min <= 10080) return "7d";
   if (min <= 44640) return "30d";
   return `${Math.round(min / 1440)}d`;
-}
-
-/** Color usage percentages by severity: red at 90%, orange at 70%, otherwise normal. */
-function usageColor(pct: number): string {
-  if (pct >= 90) return "var(--red)";
-  if (pct >= 70) return "var(--orange, #d8954a)";
-  return "var(--text-primary)";
 }
 
 /** Quota row with a label and the used percentage plus the window's reset time. */
@@ -362,16 +336,6 @@ function UsageHint({ busy, err }: { busy: boolean; err: string | null }) {
   );
 }
 
-/**
- * "Fable 5" / "Claude Opus 4.8" -> "fable" / "opus": the family name only, matching the existing
- * "7d · opus" row label. The API sends display names with or without the "Claude " prefix, so drop it
- * before taking the first word, or every model would come out labelled "claude".
- */
-function modelShortName(display: string): string {
-  const name = display.trim().replace(/^claude\s+/i, "");
-  return name.split(/\s+/)[0]?.toLowerCase() || display.trim().toLowerCase();
-}
-
 /** Rows for one provider's stored reading, or null when it holds no window worth showing yet. */
 function usageRows(provider: UsageProvider, snap: UsageSnapshot | null): React.ReactNode {
   if (!snap) return null;
@@ -385,16 +349,14 @@ function usageRows(provider: UsageProvider, snap: UsageSnapshot | null): React.R
         {u.sevenDayOpus && (
           <UsageRow label="7d · opus" pct={u.sevenDayOpus.utilization} reset={u.sevenDayOpus.resetsAt} />
         )}
-        {(u.modelWeekly ?? [])
-          .filter((w) => !(u.sevenDayOpus && modelShortName(w.model) === "opus"))
-          .map((w) => (
-            <UsageRow
-              key={w.model}
-              label={`7d · ${modelShortName(w.model)}`}
-              pct={w.utilization}
-              reset={w.resetsAt}
-            />
-          ))}
+        {extraModelWindows(u).map((w) => (
+          <UsageRow
+            key={w.model}
+            label={`7d · ${modelShortName(w.model)}`}
+            pct={w.utilization}
+            reset={w.resetsAt}
+          />
+        ))}
       </>
     );
   }

@@ -449,6 +449,15 @@ const ptBR: typeof en = {
   "titlebar.mirrored": "Espelhado", // Mirrored
   "titlebar.mirroredHint":
     "O espelhamento está ativado: abas, divisões e a sessão ativa acompanham o host. O interruptor fica no host.", // Mirroring is on: tabs, splits, and the active session follow the host. The switch is on the host.
+  "titlebar.usageLabel": "Uso do Claude", // Claude usage
+  "titlebar.usageFiveHour": "Janela de 5 horas", // 5-hour window
+  "titlebar.usageWeekly": "Semanal", // Weekly
+  "titlebar.usageWeeklyModel": (model: string) => `Semanal · ${model}`, // Weekly · {model}
+  "titlebar.usageLeft": (used: number, left: number) => `${used}% usado, ${left}% restante`, // {used}% used, {left}% left
+  "titlebar.usageLimitReached": "Limite atingido", // Limit reached
+  "titlebar.usageResets": (time: string) => `redefine ${time}`, // resets {time}
+  "titlebar.usageStale": (time: string) => `Falha ao atualizar; exibindo a leitura de ${time}`, // Refresh failed; showing the reading from {time}
+  "titlebar.usageClickRefresh": "Clique para atualizar", // Click to refresh
   "titlebar.mirroredBy": (n: number) => `Espelhado por ${n}`, // Mirrored by {n}
   "titlebar.mirroredByHint": (n: number) =>
     `${n} cliente${n === 1 ? "" : "s"} remoto${n === 1 ? " está conectado" : "s estão conectados"}. Abas, divisões e a sessão ativa são compartilhadas, e qualquer lado pode reorganizá-las.`, // {n} remote clients are connected. Tabs, splits, and the active session are shared, and either side can rearrange them.
@@ -553,6 +562,7 @@ const ptBR: typeof en = {
   "settings.scopeTabsToProjectHint": "Ao selecionar um projeto na barra lateral, apenas as abas dele e os terminais globais são exibidos. As abas ocultas continuam em execução.", // Selecting a project in the sidebar shows only its tabs plus global terminals. Hidden tabs keep running.
   "settings.usageAuto": "Usage auto-refresh", // Usage auto-refresh
   "settings.usageRefresh": "Usage refresh", // Usage refresh
+  "settings.usageInTitleBar": "Uso na barra de título", // Usage in title bar
   "settings.autoContinue": "Continuar após a redefinição", // Continue after limit resets
   "settings.autoContinueHint": "Quando um limite de uso de 5 horas ou semanal interrompe o Claude ou o Codex, a tarefa continua automaticamente após a redefinição do limite.", // When a 5-hour or weekly usage limit stops Claude or Codex, the task continues automatically after the limit resets.
   "settings.cleanImages": "Limpar imagens coladas automaticamente",

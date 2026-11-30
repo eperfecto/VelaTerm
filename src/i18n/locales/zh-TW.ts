@@ -448,6 +448,15 @@ const zhTW: typeof en = {
   "titlebar.mirrored": "鏡像中", // Mirrored
   "titlebar.mirroredHint":
     "鏡像已開啟：分頁、分割與目前會話跟隨主機。開關在主機端。", // Mirroring is on: tabs, splits, and the active session follow the host. The switch is on the host.
+  "titlebar.usageLabel": "Claude 額度", // Claude usage
+  "titlebar.usageFiveHour": "5 小時視窗", // 5-hour window
+  "titlebar.usageWeekly": "每週", // Weekly
+  "titlebar.usageWeeklyModel": (model: string) => `每週 · ${model}`, // Weekly · {model}
+  "titlebar.usageLeft": (used: number, left: number) => `已用 ${used}%，剩餘 ${left}%`, // {used}% used, {left}% left
+  "titlebar.usageLimitReached": "已達上限", // Limit reached
+  "titlebar.usageResets": (time: string) => `${time} 重設`, // resets {time}
+  "titlebar.usageStale": (time: string) => `重新整理失敗；顯示 ${time} 的資料`, // Refresh failed; showing the reading from {time}
+  "titlebar.usageClickRefresh": "點擊重新整理", // Click to refresh
   "titlebar.mirroredBy": (n: number) => `被 ${n} 端鏡像`, // Mirrored by {n}
   "titlebar.mirroredByHint": (n: number) =>
     `有 ${n} 個遠端連著。分頁、分割和目前的會話是共用的，兩邊都能改。`, // {n} remote clients are connected. Tabs, splits, and the active session are shared, and either side can rearrange them.
@@ -549,6 +558,7 @@ const zhTW: typeof en = {
   "settings.scopeTabsToProjectHint": "在側邊欄選取專案後，只會顯示該專案的分頁與全域終端機。隱藏的分頁會繼續執行。", // Selecting a project in the sidebar shows only its tabs plus global terminals. Hidden tabs keep running.
   "settings.usageAuto": "額度自動刷新", // Usage auto-refresh
   "settings.usageRefresh": "額度刷新", // Usage refresh
+  "settings.usageInTitleBar": "標題列顯示額度", // Usage in title bar
   "settings.autoContinue": "額度重設後自動繼續", // Continue after limit resets
   "settings.autoContinueHint": "Claude 或 Codex 因 5 小時或每週用量上限中斷時，額度重設後自動繼續執行任務。", // When a 5-hour or weekly usage limit stops Claude or Codex, the task continues automatically after the limit resets.
   "settings.cleanImages": "自動清理貼上的圖片",

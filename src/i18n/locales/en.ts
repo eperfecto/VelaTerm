@@ -447,6 +447,15 @@ const en = {
   "titlebar.mirrored": "Mirrored",
   "titlebar.mirroredHint":
     "Mirroring is on: tabs, splits, and the active session follow the host. The switch is on the host.",
+  "titlebar.usageLabel": "Claude usage",
+  "titlebar.usageFiveHour": "5-hour window",
+  "titlebar.usageWeekly": "Weekly",
+  "titlebar.usageWeeklyModel": (model: string) => `Weekly · ${model}`,
+  "titlebar.usageLeft": (used: number, left: number) => `${used}% used, ${left}% left`,
+  "titlebar.usageLimitReached": "Limit reached",
+  "titlebar.usageResets": (time: string) => `resets ${time}`,
+  "titlebar.usageStale": (time: string) => `Refresh failed; showing the reading from ${time}`,
+  "titlebar.usageClickRefresh": "Click to refresh",
   "titlebar.mirroredBy": (n: number) => `Mirrored by ${n}`,
   "titlebar.mirroredByHint": (n: number) =>
     `${n} remote client${n === 1 ? " is" : "s are"} connected. Tabs, splits, and the active session are shared, and either side can rearrange them.`,
@@ -551,6 +560,7 @@ const en = {
   "settings.scopeTabsToProjectHint": "Selecting a project in the sidebar shows only its tabs plus global terminals. Hidden tabs keep running.",
   "settings.usageAuto": "Usage auto-refresh",
   "settings.usageRefresh": "Usage refresh",
+  "settings.usageInTitleBar": "Usage in title bar",
   "settings.autoContinue": "Continue after limit resets",
   "settings.autoContinueHint": "When a 5-hour or weekly usage limit stops Claude or Codex, the task continues automatically after the limit resets.",
   "settings.cleanImages": "Auto-clean pasted images",
