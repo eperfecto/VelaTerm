@@ -322,4 +322,9 @@ describe("groupByWorktree", () => {
     useTermStore.getState().setGroupByWorktree(true);
     expect(loadSettings().groupByWorktree).toBe(true);
   });
+
+  it("restores a saved pull requests inspector tab", () => {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...loadSettings(), inspectorTab: "prs" }));
+    expect(loadSettings().inspectorTab).toBe("prs");
+  });
 });

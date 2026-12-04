@@ -13,6 +13,7 @@ pub mod panel;
 pub mod compare;
 pub mod remote;
 pub mod web_url;
+pub mod pull_requests;
 
 /// Git clone progress event, delivered directly through Tauri or forwarded globally over WebSocket.
 pub const CLONE_PROGRESS_EVENT: &str = "git://clone-progress";

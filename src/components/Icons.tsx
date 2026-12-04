@@ -79,6 +79,7 @@ const Icons: Record<string, IconComponent> = {
   panelFill: I([r("rect", { key: 1, x: 2.5, y: 3, width: 11, height: 10, rx: 1.5 }), r("path", { key: 2, d: "M10 3v10" }), r("rect", { key: 3, x: 10.5, y: 3.75, width: 2.25, height: 8.5, rx: 0.5, fill: "currentColor", stroke: "none" })]),
   panelLeft: I([r("rect", { key: 1, x: 2.5, y: 3, width: 11, height: 10, rx: 1.5 }), r("path", { key: 2, d: "M6 3v10" })]),
   panelLeftFill: I([r("rect", { key: 1, x: 2.5, y: 3, width: 11, height: 10, rx: 1.5 }), r("path", { key: 2, d: "M6 3v10" }), r("rect", { key: 3, x: 3.25, y: 3.75, width: 2.25, height: 8.5, rx: 0.5, fill: "currentColor", stroke: "none" })]),
+  pullRequest: I([r("circle", { key: 1, cx: 4.5, cy: 3.8, r: 1.4 }), r("circle", { key: 2, cx: 4.5, cy: 12.2, r: 1.4 }), r("circle", { key: 3, cx: 11.5, cy: 12.2, r: 1.4 }), r("path", { key: 4, d: "M4.5 5.2v5.6M11.5 10.8V6.5A1.8 1.8 0 009.7 4.7H7.6" }), r("path", { key: 5, d: "M8.9 3.4L7.6 4.7l1.3 1.3" })]),
   branch: I([r("circle", { key: 1, cx: 4, cy: 4, r: 1.4 }), r("circle", { key: 2, cx: 4, cy: 12, r: 1.4 }), r("circle", { key: 3, cx: 12, cy: 4, r: 1.4 }), r("path", { key: 4, d: "M4 5.4v5.2M12 5.4v1.1A3.5 3.5 0 018.5 10H6" })]),
   // Planning and execution workflow: the plan is handed over to run, distinct from the worktree branch icon.
   planExecute: I([r("path", { key: 1, d: "M2.6 4.2h4.2M2.6 7.4h4.2M2.6 10.6h2.6" }), r("path", { key: 2, d: "M8.4 7.4h2.2" }), r("path", { key: 3, d: "M11.4 4.8l3 2.6-3 2.6z" })]),
