@@ -147,6 +147,7 @@ const commands = new Set([
   "git_pr_provider",
   "git_repo_web_url",
   "git_pull",
+  "git_pull_requests",
   "git_push",
   "git_range_file_diff",
   "git_range_files",

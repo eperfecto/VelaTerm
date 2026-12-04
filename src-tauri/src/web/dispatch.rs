@@ -1475,6 +1475,8 @@ fn dispatch_inner(app: &AppCtx, cmd: &str, args: &Value, source: &str, origin: C
         )),
         // Web page of `origin` for the project menu's Open Repository; None without a network remote.
         "git_repo_web_url" => to_value(git::web_url::repo_web_url(&req_str(args, "cwd")?)),
+        // Open GitHub pull requests and their review state, read through the GitHub CLI.
+        "git_pull_requests" => to_value(git::pull_requests::list_open(&req_str(args, "cwd")?)),
         // Git panel pull requests through Gitea: availability, then push + open into the compare base.
         "git_pr_provider" => to_value(core::git_pr_provider(app, &req_str(args, "cwd")?)),
         "git_open_pull_request" => to_value(core::git_open_pull_request(
@@ -2836,6 +2838,7 @@ mod tests {
         "git_pr_provider",
         "git_open_pull_request",
         "git_repo_web_url", // reads `origin` through git; names no file
+        "git_pull_requests", // pull request metadata from the GitHub API; names no file
         "create_worktree",   // git-mediated, refused outside a repository
         "list_worktrees",
         "commit_worktree",   // git-mediated mutation, refused outside a repository

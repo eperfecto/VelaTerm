@@ -892,6 +892,39 @@ export function gitPrProvider(cwd: string): Promise<GitPrProvider> {
   return invoke<GitPrProvider>("git_pr_provider", { cwd });
 }
 
+/** One reviewer's latest verdict on a pull request. */
+export interface PullRequestReview {
+  author: string;
+  state: "APPROVED" | "CHANGES_REQUESTED" | "COMMENTED" | "DISMISSED" | "PENDING" | string;
+}
+
+/** Open pull request as listed by the GitHub CLI. */
+export interface PullRequestSummary {
+  number: number;
+  title: string;
+  url: string;
+  author: string;
+  headRef: string;
+  baseRef: string;
+  isDraft: boolean;
+  /** Empty when the repository requires no review. */
+  reviewDecision: "APPROVED" | "CHANGES_REQUESTED" | "REVIEW_REQUIRED" | "";
+  updatedAt: string;
+  reviews: PullRequestReview[];
+  requestedReviewers: string[];
+}
+
+export interface PullRequestList {
+  status: "ok" | "not_repo" | "no_gh" | "not_github" | "error";
+  message: string;
+  pulls: PullRequestSummary[];
+}
+
+/** Open GitHub pull requests of the repository at `cwd`, read through `gh pr list`. */
+export function gitPullRequests(cwd: string): Promise<PullRequestList> {
+  return invoke<PullRequestList>("git_pull_requests", { cwd });
+}
+
 /** Web page of the repository's `origin` (any provider); null when there is no network remote. */
 export function gitRepoWebUrl(cwd: string): Promise<string | null> {
   return invoke<string | null>("git_repo_web_url", { cwd });

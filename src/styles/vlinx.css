@@ -845,3 +845,27 @@ svg { display: block; }
 
 .sidebar-tree-error { display: flex; align-items: flex-start; gap: var(--space-2, 8px); margin: var(--space-2, 8px); padding: var(--space-2, 8px); border: 1px solid var(--status-error); border-radius: var(--r-sm); color: var(--status-error); font-size: 12px; }
 .sidebar-tree-error span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+/* Pull requests tab: one card-like row per open pull request with its review standing. */
+.pr-tab { display: flex; flex-direction: column; gap: 6px; }
+.pr-toolbar { display: flex; align-items: center; justify-content: space-between; }
+.pr-caption { display: flex; align-items: center; gap: 6px; font-size: 9.5px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-faint); font-weight: 600; }
+.pr-count { padding: 0 5px; border-radius: 8px; background: var(--bg-active); color: var(--text-dim); letter-spacing: 0; }
+.pr-refresh { display: grid; place-items: center; width: 20px; height: 20px; border-radius: var(--r-sm); color: var(--text-dim); }
+.pr-refresh:hover:not(:disabled) { background: var(--bg-hover); color: var(--text); }
+.pr-refresh:disabled { opacity: 0.5; }
+.pr-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.pr-row { width: 100%; display: flex; flex-direction: column; gap: 3px; padding: 6px; border-radius: var(--r-sm); text-align: left; font-size: 11px; }
+.pr-row:hover { background: var(--bg-hover); }
+.pr-head, .pr-meta { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.pr-num { flex: none; font-family: var(--font-mono); font-size: 10px; color: var(--text-faint); }
+.pr-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.pr-branch, .pr-author { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; color: var(--text-faint); }
+.pr-age { flex: none; font-size: 10px; color: var(--text-faint); }
+.pr-status { flex: none; font-size: 10px; font-weight: 600; }
+.pr-reviewers { display: flex; flex-wrap: wrap; gap: 4px; }
+.pr-reviewer { display: inline-flex; align-items: center; gap: 3px; padding: 0 5px; border-radius: 8px; background: var(--bg-active); font-size: 10px; color: var(--text-dim); }
+.pr-tab .tone-approved { color: var(--green); }
+.pr-tab .tone-changes { color: var(--red); }
+.pr-tab .tone-pending { color: var(--yellow); }
+.pr-tab .tone-draft, .pr-tab .tone-none { color: var(--text-faint); }

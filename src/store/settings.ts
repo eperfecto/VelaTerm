@@ -405,7 +405,7 @@ export function loadSettings(): PersistedSettings {
         : {};
     merged.turnFilesView = merged.turnFilesView === true;
     // The right panel's knowledge tab was removed; a saved value for it, or any unknown value, opens Info.
-    if (!["files", "info", "git"].includes(merged.inspectorTab)) merged.inspectorTab = "info";
+    if (!["files", "info", "git", "prs"].includes(merged.inspectorTab)) merged.inspectorTab = "info";
     merged.planExecutePrefs = sanitizePlanExecutePrefs(parsed.planExecutePrefs);
     merged.memoryPrefs = sanitizeLaunchChoice(parsed.memoryPrefs);
     merged.sessionTitlePrefs = sanitizeSessionTitlePrefs(parsed.sessionTitlePrefs);

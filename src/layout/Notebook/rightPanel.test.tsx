@@ -18,11 +18,11 @@ beforeEach(()=>{
 });
 afterEach(()=>{cleanup();useTermStore.setState({setInspectorTab:original});});
 
-it("keeps Info as the default and exposes three labeled icons without a knowledge tab",()=>{
+it("keeps Info as the default and exposes four labeled icons without a knowledge tab",()=>{
   localStorage.removeItem(SETTINGS_KEY);expect(loadSettings().inspectorTab).toBe("info");render(<RightPanel/>);
-  for(const name of ["Files","Info","Git"]){const link=screen.getByRole("link",{name});expect(link.textContent).toBe("");expect(link.getAttribute("title")).toBe(name);}
+  for(const name of ["Files","Info","Git","Pull requests"]){const link=screen.getByRole("link",{name});expect(link.textContent).toBe("");expect(link.getAttribute("title")).toBe(name);}
   expect(screen.queryByRole("link",{name:"Knowledge Base"})).toBeNull();
-  expect(document.querySelectorAll(".insp-tab")).toHaveLength(3);
+  expect(document.querySelectorAll(".insp-tab")).toHaveLength(4);
   expect(screen.getByRole("link",{name:"Info"}).getAttribute("aria-current")).toBe("page");
   expect(screen.queryByRole("link",{name:"Ports"})).toBeNull();
 });

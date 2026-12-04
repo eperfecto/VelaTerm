@@ -1,4 +1,4 @@
-//! Vlinx-style right panel with Files, Info, and Git tabs following the current session directory.
+//! Vlinx-style right panel with Files, Info, Git, and pull request tabs following the current session directory.
 //! Current implementation:
 //! - Files tree/preview, session basics, and Git branch/ahead/behind values use real data.
 //! - Info resource/turn details and per-file Git changes retain design placeholders until their
@@ -12,6 +12,7 @@ import { projectRoot, type Group, type Project, type Session } from "../../types
 import { FilesTab } from "./FilesTab";
 import { GitTab } from "./git/GitTab";
 import { InfoTab } from "./InfoTab";
+import { PullRequestsTab } from "./PullRequestsTab";
 import { KV, Section } from "./parts";
 import { memoryNavigate, useMemoryLocation } from "../Memory/navigation";
 import { portsSupported } from "../../remote/ports/portsClient";
@@ -24,6 +25,7 @@ const INSPECTOR_TABS = [
   { id: "files" as const, label: "Files", Icon: Icons.file },
   { id: "info" as const, label: "Info", Icon: Icons.info },
   { id: "git" as const, label: "Git", Icon: Icons.git },
+  { id: "prs" as const, label: "Pull requests", Icon: Icons.pullRequest },
   ...(portsSupported ? [{ id: "ports" as const, label: "", Icon: Icons.connect }] : []),
 ];
 
@@ -152,6 +154,7 @@ export function RightPanel() {
             </div>
           ))}
         {activeTab === "git" && <GitTab path={cwd} session={session} />}
+        {activeTab === "prs" && <PullRequestsTab path={cwd} />}
         {activeTab === "ports" && <PortsTab />}
       </div>
     </aside>
